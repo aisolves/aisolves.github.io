@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="alternate" hreflang="zh-Hant" href="https://aisolves.github.io/?lang=zh-Hant">
+  <link rel="alternate" hreflang="en" href="https://aisolves.github.io/?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://aisolves.github.io/?lang=ja">
   <meta name="theme-color" content="#092b3a">
   <meta name="description" content="AI 有解｜生活工具實驗室。分享免費、可直接使用的 AI 生活工具，包括高鐵轉乘、雙鐵追蹤，以及租屋與重要郵件監控設定教學。">
   <meta property="og:type" content="website">
@@ -32,6 +35,22 @@
     .contact-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid #b7d9d4;border-radius:11px;padding:10px 14px;font-weight:750;background:#fff}
     .contact-link:hover{background:#ddf7ef}.small-note{font-size:12px;color:var(--muted)}
     @media(max-width:720px){.community-grid{grid-template-columns:1fr}.community-panel{padding:21px}}
+
+    /* Locale switcher and portfolio */
+    .header-actions{display:flex;align-items:center;gap:8px;flex:none}
+    .language-select{font:inherit;font-size:13px;font-weight:750;color:#fff;background:#113f4d;border:1px solid #86b4b6;border-radius:10px;padding:8px 9px;max-width:124px;cursor:pointer}
+    .language-select option{background:#fff;color:#092b3a}
+    .nav{gap:13px}.nav-links{gap:13px}.nav-links a{white-space:nowrap}.nav-links .nav-cta{padding:8px 13px}.brand{flex:none}
+    .portfolio{background:#fff}.portfolio-intro{color:var(--muted);margin:0 0 26px}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:960px;margin:0 auto}
+    .portfolio-card{display:flex;flex-direction:column;min-width:0;background:#f6faf9;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:22px;overflow:hidden}
+    .portfolio-media{background:linear-gradient(140deg,#061e2b,#103c47);display:flex;align-items:center;justify-content:center;padding:20px}
+    .portfolio-media video{display:block;aspect-ratio:9/16;width:min(100%,300px);height:auto;max-height:540px;object-fit:contain;border-radius:12px;background:#061e2b}
+    .portfolio-copy{padding:20px 24px}.portfolio-copy h3{font-size:20px;margin:10px 0;line-height:1.4}.portfolio-copy p{font-size:14px;color:var(--muted);margin:0}
+    .portfolio-badge{display:inline-block;font-size:12px;background:#dff7ef;color:#08665e;padding:5px 10px;border-radius:999px;font-weight:800}
+    @media(max-width:1000px){.mobile-menu{display:block}.nav-links{display:none;position:absolute;top:74px;left:0;right:0;background:#072c3b;padding:14px 19px 22px;flex-direction:column;align-items:stretch;gap:3px;box-shadow:0 13px 17px #001c2a3a}.nav-links.open{display:flex}.nav-links a{padding:10px 7px}.header-actions{margin-left:auto}}
+    @media(max-width:650px){.nav-links{top:66px}.nav{gap:8px}.brand{gap:7px;min-width:0;flex:1}.brand small{font-size:9px}.language-select{max-width:95px;font-size:12px;padding:7px 4px}.mobile-menu{padding:6px 10px}.portfolio-grid{grid-template-columns:1fr}.portfolio-media{padding:16px}.portfolio-copy{padding:19px}.status{white-space:normal}.demo-route{flex-wrap:wrap}}
+    @media(max-width:350px){.brand small{display:none}.mark{width:34px;height:34px}.header-actions{gap:6px}}
   </style>
 </head>
 <body>
@@ -39,8 +58,14 @@
 <header class="header">
   <div class="container nav">
     <a class="brand" href="#home" aria-label="AI 有解首頁"><span class="mark" aria-hidden="true">✳</span><span>AI 有解<small>AI SOLVES · 生活工具實驗室</small></span></a>
-    <button class="mobile-menu" id="menuButton" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="開啟導覽選單">☰</button>
-    <nav class="nav-links" id="navLinks" aria-label="主要導覽"><a href="#home">首頁</a><a href="#tools">免費工具庫</a><a href="#guides">設定教學</a><a href="#about">品牌介紹</a><a href="#contact">聯絡與提問</a><a class="nav-cta" href="#tools">探索工具 ↗</a></nav>
+    
+    <nav class="nav-links" id="navLinks" aria-label="主要導覽"><a href="#home">首頁</a><a href="#tools">免費工具庫</a><a href="#guides">設定教學</a><a href="#portfolio">作品集</a><a href="#about">品牌介紹</a><a href="#contact">聯絡與提問</a><a class="nav-cta" href="#tools">探索工具 ↗</a></nav>
+    <div class="header-actions">
+      <select id="languageSelect" class="language-select" aria-label="語言">
+        <option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="ja">日本語</option>
+      </select>
+      <button class="mobile-menu" id="menuButton" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="開啟導覽選單">☰</button>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -50,6 +75,7 @@
   </div></section>
   <section class="section" id="tools"><div class="container">
     <div class="section-title"><div><span class="kicker">TOOL LIBRARY</span><h2>免費工具庫</h2><p class="sub">免下載 App，公開工具可直接開啟；個人追蹤工具需登入並具備存取權限。</p></div><span class="count" id="toolCount" aria-live="polite">共 9 項工具與計畫</span></div>
+    <p class="small-note">NOTE：外部工具頁面可能只有中文。</p>
     <div class="filter-bar" role="group" aria-label="工具分類"><button type="button" class="filter" data-filter="all" aria-pressed="true">全部</button><button type="button" class="filter" data-filter="transport" aria-pressed="false">🚄 交通轉乘</button><button type="button" class="filter" data-filter="life" aria-pressed="false">📦 生活管理</button></div>
     <div class="cards" id="toolCards">
       <article class="tool featured" data-category="transport"><div class="tool-top"><div class="tool-icon" aria-hidden="true">🚄</div><span class="status">● 可立即使用</span></div><h3>高鐵快轉｜台中轉乘攻略</h3><p>比較直達與台中轉乘的南北向高鐵班次，對照出發、抵達及整段旅程時間，找到更適合你的方案。</p><div class="tool-action"><a class="btn btn-dark" href="https://script.google.com/macros/s/AKfycbxu4_jfQNM2kGOTc7Nab0h7OdjHRFAd03UAh6oEhJ8bqnYh4tRLc88KOvqIK0rA0ckO/exec" target="_blank" rel="noopener noreferrer" aria-label="開啟高鐵快轉｜台中轉乘攻略（另開新分頁）">立即使用 ↗</a></div></article>
@@ -113,6 +139,20 @@
     </div></details>
     <div class="guide-help"><h3>已設定，卻沒有通知？</h3><ul><li>先查看任務是否真的建立並啟用，是否等待授權、暫停或已達方案上限。</li><li>檢查網站是否仍能查詢、郵件帳戶是否仍連線，以及上次執行結果。</li><li>確認手機、瀏覽器與 ChatGPT 的通知權限，並執行一次測試。只有「任務已建立」不等於已成功讀到資料。</li></ul><p>本頁表單僅在瀏覽器產生指令，不會將欄位送到本站伺服器，也不會自動啟用任務。請複製到你自己的 ChatGPT 對話中使用。</p><p class="guide-sources">官方說明：<a href="https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt" target="_blank" rel="noopener noreferrer">連結應用程式帳戶</a> · <a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt" target="_blank" rel="noopener noreferrer">排程與通知設定</a>。功能與限制請以你的帳戶及官方最新說明為準。</p></div>
   </div></section>
+  <section class="section portfolio" id="portfolio"><div class="container">
+    <div class="section-title"><div><span class="kicker">VIDEO PORTFOLIO</span><h2>影片作品集</h2><p class="sub">把日常片段，變成值得再看的故事。</p></div></div>
+    <p class="portfolio-intro">以 AI 協助整理原始素材、剪輯節奏與視覺敘事；保留真實生活的記憶。</p>
+    <div class="portfolio-grid">
+      <article class="portfolio-card">
+        <div class="portfolio-media"><video controls playsinline preload="none" poster="/portfolio/concert.jpg" aria-label="播放盧廣仲澳門演唱會回顧"><source src="/portfolio/concert.mp4" type="video/mp4">您的瀏覽器不支援影片播放。</video></div>
+        <div class="portfolio-copy"><span class="portfolio-badge">90 秒｜靜音公開版</span><h3>盧廣仲澳門演唱會｜90 秒回顧</h3><p>以演唱會現場片段剪輯成直式回顧，透過畫面變化保存現場氛圍。公開版僅呈現影像。</p></div>
+      </article>
+      <article class="portfolio-card">
+        <div class="portfolio-media"><video controls playsinline preload="none" poster="/portfolio/run.jpg" aria-label="播放父子路跑公開節錄"><source src="/portfolio/run.mp4" type="video/mp4">您的瀏覽器不支援影片播放。</video></div>
+        <div class="portfolio-copy"><span class="portfolio-badge">11 秒｜公開節錄</span><h3>父子路跑｜飛牛牧場</h3><p>記錄一起完成 3 公里的早晨。從原本 3 分鐘的影片擷取片段，公開展示剪輯成果。</p></div>
+      </article>
+    </div>
+  </div></section>
   <section class="section about" id="about"><div class="container about-grid">
     <div class="about-art"><div class="big-mark" aria-hidden="true">✳</div><h2>AI 有解</h2><p>不只會用 AI，<br>更要讓 AI 為生活做點事。</p></div>
     <div class="about-copy"><span class="kicker">ABOUT AI SOLVES</span><h2>從真實需求出發，做出真正用得到的工具。</h2><p>AI 有解是一個分享 AI 實作成果的生活工具實驗室。我們不只介紹 AI 能做什麼，更把通勤、轉乘、生活管理中的問題，變成可以親自操作的網頁工具。</p><div class="steps"><div class="step"><span class="step-num">1</span><div><strong>發現問題</strong><small>觀察生活中反覆遇到的麻煩與需求。</small></div></div><div class="step"><span class="step-num">2</span><div><strong>利用 AI 製作</strong><small>開發能查詢、比較、協助判斷的互動工具。</small></div></div><div class="step"><span class="step-num">3</span><div><strong>分享與優化</strong><small>公開可以使用的成果，持續改進操作體驗。</small></div></div></div></div>
@@ -142,22 +182,90 @@
 </main>
 <footer class="footer"><div class="container footer-inner"><span>© <span id="year">2026</span> AI 有解 · AI Solves</span><span>讓 AI 為生活做點事 · <a href="#home">回到頂端 ↑</a></span></div></footer>
 <script>
+/* AI Solves localizations. Add new Chinese source text to locale dictionary when adding page content. */
+(()=>{
+ const dictionary={"AI 有解｜生活工具實驗室":{"en":"AI Solves | Everyday Tools Lab","ja":"AI 有解｜暮らしのツール研究室"},"跳到主要內容":{"en":"Skip to main content","ja":"メインコンテンツへ移動"},"AI 有解":{"en":"AI Solves","ja":"AI 有解"},"AI SOLVES · 生活工具實驗室":{"en":"AI SOLVES · EVERYDAY TOOLS LAB","ja":"AI SOLVES · 暮らしのツール研究室"},"首頁":{"en":"Home","ja":"ホーム"},"免費工具庫":{"en":"Free tools","ja":"無料ツール"},"設定教學":{"en":"Setup guides","ja":"設定ガイド"},"品牌介紹":{"en":"About","ja":"ブランド紹介"},"聯絡與提問":{"en":"Contact & questions","ja":"お問い合わせ"},"探索工具 ↗":{"en":"Explore tools ↗","ja":"ツールを見る ↗"},"生活有難題？":{"en":"Everyday challenges?","ja":"暮らしのお困りごと？"},"讓 AI 有解。":{"en":"Find a solution with AI.","ja":"AI で解決しよう。"},"把生活中真正遇到的問題，用 AI 做成可以操作、比較、分享的實用工具。從高鐵轉乘開始，讓每個選擇更簡單。":{"en":"We turn real everyday challenges into practical AI-powered tools you can use, compare and share. Starting with high-speed rail connections, we make every choice a little easier.","ja":"日々の暮らしで実際に直面する課題を、使って比較し、共有できる便利な AI ツールに。台湾高速鉄道の乗り継ぎから、毎日の選択をよりシンプルにします。"},"探索免費工具 ↗":{"en":"Explore free tools ↗","ja":"無料ツールを見る ↗"},"認識 AI 有解":{"en":"Meet AI Solves","ja":"AI 有解について"},"🚄 特色工具 · 高鐵快轉":{"en":"🚄 Featured tool · HSR Quick Transfer","ja":"🚄 おすすめツール・高鉄乗り継ぎ"},"苗栗 → 台南":{"en":"Miaoli → Tainan","ja":"苗栗 → 台南"},"案例示意":{"en":"Example","ja":"比較例"},"直達與轉乘，哪個更適合？":{"en":"Direct or with a transfer—which works better?","ja":"直通と乗り継ぎ、どちらが便利？"},"直達　07:58 → 09:11":{"en":"Direct 07:58 → 09:11","ja":"直通 07:58 → 09:11"},"73 分鐘":{"en":"73 min","ja":"73 分"},"台中轉乘　08:25 → 09:32":{"en":"Via Taichung 08:25 → 09:32","ja":"台中乗り継ぎ 08:25 → 09:32"},"67 分鐘":{"en":"67 min","ja":"67 分"},"較晚出發":{"en":"Leave later by","ja":"出発が"},"27 分鐘":{"en":"27 min","ja":"27 分遅く"},"· 旅程短":{"en":"· save","ja":"・所要時間は"},"6 分鐘":{"en":"6 min","ja":"6 分短く"},"以上為既有案例，非即時車次。搭乘前請查核官方時刻表。":{"en":"An illustrative example, not live departures. Check the official timetable before traveling.","ja":"上記は過去の比較例であり、リアルタイムの運行情報ではありません。乗車前に公式時刻表をご確認ください。"},"開啟高鐵快轉 ↗":{"en":"Open HSR Quick Transfer ↗","ja":"高鉄乗り継ぎを開く ↗"},"免下載 App，公開工具可直接開啟；個人追蹤工具需登入並具備存取權限。":{"en":"No app download required. Public tools open directly, while personal trackers require sign-in and access permission. Linked tools may have Chinese-only interfaces.","ja":"アプリのダウンロードは不要です。公開ツールはそのまま使えます。個人用トラッカーはログインとアクセス権限が必要です。リンク先のツールは中国語のみの場合があります。"},"共 9 項工具與計畫":{"en":"9 tools and projects","ja":"全 9 件のツール・プロジェクト"},"全部":{"en":"All","ja":"すべて"},"🚄 交通轉乘":{"en":"🚄 Transport & connections","ja":"🚄 交通・乗り継ぎ"},"📦 生活管理":{"en":"📦 Everyday management","ja":"📦 生活管理"},"● 可立即使用":{"en":"● Available now","ja":"● 今すぐ利用可能"},"高鐵快轉｜台中轉乘攻略":{"en":"HSR Quick Transfer | Via Taichung","ja":"高鉄乗り継ぎ｜台中経由"},"比較直達與台中轉乘的南北向高鐵班次，對照出發、抵達及整段旅程時間，找到更適合你的方案。":{"en":"Compare direct and connecting HSR trains via Taichung in both directions. Check departure, arrival and total travel time to find the best option for you.","ja":"南行き・北行きの台湾高速鉄道で、直通列車と台中乗り継ぎを比較。出発・到着・全所要時間を見て、最適なルートを探せます。"},"立即使用 ↗":{"en":"Open tool ↗","ja":"ツールを使う ↗"},"苗栗高鐵 × 竹南｜轉乘查詢":{"en":"Miaoli HSR × Zhunan | Transfer finder","ja":"高鉄苗栗駅 × 竹南｜乗り継ぎ検索"},"以高鐵苗栗站班次為主，查詢經豐富站步行轉乘台鐵至竹南的接駁安排，包含去程與回程選擇。":{"en":"Use Miaoli HSR departures to find connecting Taiwan Railway services to Zhunan via a walk to Fengfu station. Includes outbound and return options.","ja":"高鉄苗栗駅の時刻を基に、豊富駅まで徒歩で移動し、台湾鉄路で竹南へ乗り継ぐ方法を検索。往路・復路の両方に対応。"},"高鐵 × 國光｜台北轉乘器":{"en":"HSR × Kuo-Kuang | Taipei bus connections","ja":"高鉄 × 国光客運｜台北乗り継ぎ"},"查詢台北車站高鐵與國光客運的去回程接駁。支援基隆、金山和桃園機場路線，可調整預留轉乘時間。":{"en":"Find HSR and Kuo-Kuang bus connections at Taipei Main Station in both directions. Supports Keelung, Jinshan and Taoyuan Airport, with adjustable transfer buffers.","ja":"台北駅で台湾高速鉄道と国光客運の往復乗り継ぎを検索。基隆、金山、桃園空港方面に対応し、乗り継ぎ時間も調整できます。"},"需登入與存取權限":{"en":"Sign-in and access required","ja":"ログインとアクセス権限が必要"},"雙鐵時刻與延誤追蹤":{"en":"Rail schedules & delay tracker","ja":"鉄道時刻・遅延トラッカー"},"查詢高鐵官方表定時刻，保存台鐵延誤觀測與每日到發紀錄。高鐵尚未提供實際到發資料，個人追蹤頁面需登入並具備存取權限。":{"en":"Look up official HSR timetables and keep Taiwan Railway delay observations and daily arrival/departure records. Actual HSR arrival and departure data are not yet available. Personal tracking pages require sign-in and permission.","ja":"高鉄の公式時刻表を確認し、台湾鉄路の遅延観測や日ごとの発着記録を保存。高鉄の実際の発着データは現在提供されていません。個人用ページにはログインとアクセス権限が必要です。"},"開啟追蹤器":{"en":"Open tracker","ja":"トラッカーを開く"},"公開版規劃中":{"en":"Public version planned","ja":"公開版を準備中"},"竹南 ↔ 台南通勤比較":{"en":"Zhunan ↔ Tainan commute comparison","ja":"竹南 ↔ 台南 通勤比較"},"比較自駕、高鐵與跨運具接駁的時間和費用。正在規劃不含個人行程資料的公開版本。":{"en":"Compare time and cost for driving, HSR and multimodal journeys. A public version without personal itinerary data is planned.","ja":"車、高鉄、交通機関を組み合わせた移動の時間・費用を比較。個人の行程データを含まない公開版を予定しています。"},"尚未提供公開入口":{"en":"Not yet available publicly","ja":"公開リンクは未提供"},"YouBike 即時車況與歷史趨勢":{"en":"YouBike live availability & historical trends","ja":"YouBike リアルタイム空き状況・過去の推移"},"查看竹南地區 YouBike 站點的一般車、電輔車、空位與位置地圖，並比較歷史趨勢。僅提供查詢，不提供歷史資料匯出；即時資料依來源更新為準。":{"en":"Check conventional bikes, e-bikes, available docks and station maps in Zhunan, and compare historical trends. View-only; no historical data export. Live availability depends on source updates.","ja":"竹南の YouBike ステーションで普通自転車・電動アシスト自転車・返却可能台数・地図を確認し、過去の推移も比較できます。閲覧のみで過去データの書き出しはできません。リアルタイム情報はデータ元の更新状況によります。"},"購物物流追蹤器":{"en":"Shopping & delivery tracker","ja":"ショッピング・配送トラッカー"},"整理不同平台的訂單和物流狀態；如推出公開版，將移除私人交易及帳戶資料。":{"en":"Organize orders and delivery statuses across platforms. Any future public version will omit private transaction and account data.","ja":"さまざまなサービスの注文と配送状況を整理。公開版では個人の取引・アカウント情報を除外します。"},"租屋訊息監控":{"en":"Rental listing monitor","ja":"賃貸物件モニター"},"設定地區、預算、房型與必要條件，定期尋找符合的新物件。教你驗證資料來源、排除重複刊登，並在有新結果時收到通知。":{"en":"Set an area, budget, property type and requirements to check for matching new listings. Learn how to verify sources, remove duplicates and receive notifications when something new appears.","ja":"地域・予算・物件の種類・必須条件を設定し、該当する新着物件を定期的に検索。情報源の確認、重複の除外、新着時の通知方法を紹介します。"},"租屋監控怎麼設":{"en":"Set up rental monitoring","ja":"賃貸モニターの設定方法"},"重要郵件監控":{"en":"Important email monitor","ja":"重要メールモニター"},"連結自己的信箱，依工作、帳單、待回覆與期限篩選重要新郵件。提供連線測試、通知規則與可直接修改的指令範本。":{"en":"Connect your own inbox and identify important new emails by work, bills, required replies and deadlines. Includes a connection test, notification rules and editable prompt templates.","ja":"ご自身のメールボックスを連携し、仕事、請求、返信が必要なもの、期限のある重要な新着メールを抽出。接続テスト、通知ルール、編集可能なプロンプト例を提供します。"},"郵件監控怎麼設":{"en":"Set up email monitoring","ja":"メールモニターの設定方法"},"交通資訊提醒：":{"en":"Transport information:","ja":"交通情報について："},"轉乘建議需依查詢日期與官方時刻表確認；實際營運、誤點、月台、步行時間及座位狀況可能影響銜接。本站為個人 AI 工具分享平台，非台灣高鐵或台鐵官方網站。":{"en":"Check connecting journeys against the travel date and official timetables. Actual operations, delays, platforms, walking times and seat availability may affect transfers. AI Solves is an independent tool-sharing website, not an official THSR or Taiwan Railway website.","ja":"乗り継ぎの提案は、利用日と公式時刻表で確認してください。実際の運行、遅延、ホーム、徒歩時間、空席状況により接続できないことがあります。当サイトは個人による AI ツール共有サイトで、台湾高速鉄道や台湾鉄路の公式サイトではありません。"},"把監控設定好，才會收到通知。":{"en":"Set up your monitor to receive useful notifications.","ja":"モニターを設定して、必要な通知を受け取りましょう。"},"先確認來源可讀取，再測試、建立排程。這裡提供教學與指令範本。":{"en":"Verify source access first, then test and schedule your monitor. Find guides and prompt templates here.","ja":"まず情報源にアクセスできるか確認し、テストしてからスケジュールを設定します。設定ガイドとプロンプト例をご用意しました。"},"本站是工具介紹與設定教學，不會因為開啟此頁就自動監控。請在你自己的 ChatGPT 帳戶完成連線、測試與任務建立，並確認排程成功。":{"en":"This website provides guides; opening this page does not start monitoring. Connect, test and create the task in your own ChatGPT account, then verify that the schedule is active.","ja":"当サイトはツール紹介と設定ガイドです。ページを開くだけでは監視は始まりません。ご自身の ChatGPT アカウントで連携・テスト・タスク作成を行い、スケジュールが有効になっていることを確認してください。"},"🏠 租屋訊息監控":{"en":"🏠 Rental listing monitor","ja":"🏠 賃貸物件モニター"},"條件、來源、測試與排程":{"en":"Requirements, sources, tests and schedules","ja":"条件・情報源・テスト・スケジュール"},"列出找房條件。":{"en":"List your housing requirements.","ja":"希望条件を整理する。"},"填寫地區、租金上限、房型、入住時間；再補上電梯、停車、可開伙等必要條件。說清楚租金是否包含管理費與停車費。":{"en":"Enter the area, maximum rent, property type and move-in date. Add essentials such as an elevator, parking or a kitchen, and specify whether rent includes management and parking fees.","ja":"地域、家賃の上限、物件の種類、入居時期を入力。エレベーター、駐車場、自炊可などの必須条件を追加し、家賃に管理費と駐車料金を含むか明記します。"},"指定可查詢的來源。":{"en":"Specify accessible sources.","ja":"検索できる情報源を指定する。"},"提供租屋搜尋結果網址或公開物件連結。先請 ChatGPT 確認能讀取；若來源需要登入、驗證或限制自動查詢，改用該平台可用的新物件通知，再讓已授權的郵件監控協助篩選。":{"en":"Provide rental-search URLs or public listing links and ask ChatGPT to verify access. If a source requires sign-in or verification, or limits automated searches, use that platform’s new-listing alerts, then filter them with authorized email monitoring.","ja":"賃貸物件の検索結果 URL や公開物件のリンクを用意し、ChatGPT が閲覧できるか確認します。ログインや認証が必要な場合、自動検索が制限されている場合は、サイトの新着通知を利用し、許可したメールモニターで絞り込みます。"},"先跑一次，不急著排程。":{"en":"Test once before scheduling.","ja":"スケジュール設定前に一度テストする。"},"請列出當下符合的物件、租金、地區、刊登日期與原始連結；無法核實的欄位標示未知。先建立已見物件清單，避免把舊物件當成新上架。":{"en":"Request current matching listings with rent, area, posting date and original link. Mark unverified fields as unknown. Create a list of previously seen properties to avoid treating old listings as new.","ja":"現時点で条件に合う物件を、家賃・地域・掲載日・元のリンクとともに一覧にします。確認できない項目は不明とし、既に確認済みの物件一覧を作成して、古い物件を新着と誤認しないようにします。"},"建立任務並開啟通知。":{"en":"Create a task and enable notifications.","ja":"タスクを作成し、通知を有効にする。"},"確認你的帳戶支援所選頻率及資料來源後，再要求定期檢查；例如每天一次，或支援時每小時一次。到 Scheduled／排程確認任務已啟用，並在設定 → 通知開啟需要的推播或電子郵件通知。":{"en":"Once your account supports the selected frequency and data sources, request regular checks—for example, daily or hourly when supported. Verify the task is enabled in Scheduled tasks and turn on the desired push or email notifications in Settings → Notifications.","ja":"選択した頻度と情報源がアカウントで利用できることを確認してから、定期チェックを依頼します。例：毎日、対応していれば毎時。Scheduled（スケジュール）でタスクが有効か確認し、設定 → 通知で必要なプッシュ通知やメール通知をオンにします。"},"填條件，產生你的設定指令":{"en":"Enter your criteria to generate a setup prompt","ja":"希望条件を入力して設定プロンプトを生成"},"搜尋地區":{"en":"Search area","ja":"検索地域"},"每月租金上限":{"en":"Maximum monthly rent","ja":"月額家賃の上限"},"房型與必要條件":{"en":"Property type & requirements","ja":"物件の種類・必須条件"},"搜尋網址或資料來源":{"en":"Search URL or source","ja":"検索 URL または情報源"},"檢查頻率":{"en":"Check frequency","ja":"チェック頻度"},"每天上午 9 點":{"en":"Daily at 9:00 AM","ja":"毎日午前 9 時"},"每 1 小時（需帳戶支援）":{"en":"Every hour (if supported)","ja":"1 時間ごと（要アカウント対応）"},"可複製指令":{"en":"Prompt to copy","ja":"コピー用プロンプト"},"複製租屋指令":{"en":"Copy rental prompt","ja":"賃貸プロンプトをコピー"},"完成檢查：":{"en":"Final checks:","ja":"設定完了の確認："},"來源能讀取、條件判斷正確、任務顯示啟用、通知權限已開啟。有新物件才提醒，同物件不重複提醒；查詢失敗應回報，不能當作「沒有新物件」。":{"en":"Verify that sources are accessible, matching criteria are correct, the task is enabled and notifications are allowed. Notify only for new listings, without duplicates. Report failed searches; do not treat them as no new listings.","ja":"情報源を閲覧できること、条件判定が正確なこと、タスクが有効で通知が許可されていることを確認します。新着物件のみ通知し、同じ物件は重複通知しません。検索失敗は報告し、新着なしとして扱わないでください。"},"📬 重要郵件監控":{"en":"📬 Important email monitor","ja":"📬 重要メールモニター"},"連結信箱、訂規則、驗證通知":{"en":"Connect inboxes, set rules and verify alerts","ja":"メール連携・ルール設定・通知確認"},"先連結自己的信箱。":{"en":"Connect your own inbox first.","ja":"まず自分のメールボックスを連携する。"},"在 ChatGPT 設定 → Plugins／外掛程式，或該版本顯示的 Apps／應用程式中，選擇可用的郵件服務，例如 Gmail，完成帳戶授權。服務是否可用依帳戶、地區與工作區而定。":{"en":"In ChatGPT, choose an available mail service such as Gmail from Settings → Plugins or Apps (depending on your version), and authorize the account. Availability varies by account, region and workspace.","ja":"ChatGPT の設定 → Plugins（プラグイン）、または Apps（アプリ）から、Gmail など利用可能なメールサービスを選択してアカウントを認証します。利用可否はアカウント、地域、ワークスペースによります。"},"iCloud Mail 另行設定。":{"en":"Set up iCloud Mail separately.","ja":"iCloud Mail は別途設定する。"},"若帳戶提供 iCloud Mail 連線，使用 iCloud 郵件地址及 Apple「App 專用密碼」，只在官方連線表單輸入；不要把 Apple 主密碼或 App 專用密碼貼到聊天或本站。":{"en":"If your account supports iCloud Mail, use your iCloud email address and an Apple app-specific password in the official connection form only. Never paste your Apple account password or app-specific password into chat or this website.","ja":"iCloud Mail の連携が利用できる場合、iCloud メールアドレスと Apple の「App 用パスワード」を公式の連携フォームにのみ入力します。Apple アカウントのパスワードや App 用パスワードをチャットや当サイトに貼り付けないでください。"},"定義什麼算重要。":{"en":"Define what counts as important.","ja":"重要メールの基準を決める。"},"選擇工作與聘僱、帳單與付款、需回覆、緊急與期限。可加上重要寄件者、主旨關鍵字與排除項目；同時說明是否包含已讀但仍待處理的郵件。":{"en":"Set priorities such as work and employment, bills and payments, required replies, emergencies and deadlines. Add important senders, subject keywords and exclusions, and specify whether to include read-but-unresolved emails.","ja":"仕事・雇用、請求・支払い、返信が必要な連絡、緊急事項や期限などを選びます。重要な送信者、件名キーワード、除外条件を追加し、既読でも未対応のメールを含むか指定します。"},"先測試讀取與分類。":{"en":"Test inbox access and classification.","ja":"メール取得と分類をテストする。"},"請 ChatGPT 查詢最近一天的郵件，回傳寄件者、主旨、重要原因、期限與信件連結。核對讀取的是正確帳戶，確認促銷與垃圾郵件沒有被誤列。":{"en":"Ask ChatGPT to check the last day’s email and return senders, subjects, why they matter, deadlines and links. Verify the correct inbox is being read and promotional or junk mail is not mistakenly included.","ja":"ChatGPT に直近 1 日分のメールを調べてもらい、送信者、件名、重要な理由、期限、リンクを取得します。正しいアカウントを参照していること、広告や迷惑メールが誤って含まれていないことを確認します。"},"確認排程與通知。":{"en":"Verify schedules and notifications.","ja":"スケジュールと通知を確認する。"},"確認帳戶支援後建立定期檢查，並到 Scheduled／排程與設定 → 通知核對啟用狀態。若使用支援的 Gmail 事件觸發，另須確認觸發條件；只有連結信箱不代表任務已建立。":{"en":"After verifying account support, create regular checks and confirm activation in Scheduled tasks and Settings → Notifications. If supported Gmail event triggers are used, verify their conditions. Connecting an inbox does not create a task by itself.","ja":"アカウントの対応状況を確認してから定期チェックを作成し、Scheduled（スケジュール）と設定 → 通知で有効化を確認します。対応する Gmail のイベントトリガーを利用する場合は、その発動条件も確認します。メール連携だけではタスクは作成されません。"},"填規則，產生你的設定指令":{"en":"Enter your rules to generate a setup prompt","ja":"通知ルールを入力して設定プロンプトを生成"},"已連結的信箱":{"en":"Connected inboxes","ja":"連携済みメールボックス"},"監控重點":{"en":"Monitoring priorities","ja":"監視する内容"},"排除內容":{"en":"Exclusions","ja":"除外する内容"},"複製郵件指令":{"en":"Copy email prompt","ja":"メールプロンプトをコピー"},"通知規則：":{"en":"Notification rules:","ja":"通知ルール："},"只通知新增且需要注意或採取行動的信件，附上原因、期限與原信連結，避免同一封信重複通知。監控以讀取與摘要為主；寄信、刪信或變更標籤需另行指示。":{"en":"Notify only for new emails that need attention or action, with reasons, deadlines and original links; avoid duplicate alerts. Monitoring is read-only and summarizes messages. Sending, deleting or labeling requires separate instructions.","ja":"新着かつ注意・対応が必要なメールだけを、理由、期限、元メールのリンクとともに通知し、重複通知を避けます。監視は読み取りと要約が中心です。メール送信・削除・ラベル変更には別途指示が必要です。"},"已設定，卻沒有通知？":{"en":"Set up, but still no notifications?","ja":"設定したのに通知が届かない場合"},"先查看任務是否真的建立並啟用，是否等待授權、暫停或已達方案上限。":{"en":"Check if the task exists and is enabled, or if it is waiting for authorization, paused or has reached your plan’s limit.","ja":"タスクが実際に作成され有効になっているか、認証待ち、一時停止中、またはプランの上限に達していないか確認します。"},"檢查網站是否仍能查詢、郵件帳戶是否仍連線，以及上次執行結果。":{"en":"Check if the website is still accessible, the mail account remains connected and what the last run returned.","ja":"サイトを引き続き検索できるか、メールアカウントが接続されているか、前回の実行結果を確認します。"},"確認手機、瀏覽器與 ChatGPT 的通知權限，並執行一次測試。只有「任務已建立」不等於已成功讀到資料。":{"en":"Check notification permissions on your phone, browser and ChatGPT, then run a test. A created task does not mean data was successfully retrieved.","ja":"スマートフォン、ブラウザ、ChatGPT の通知権限を確認し、一度テストを実行します。タスクが作成されていても、データの取得に成功したとは限りません。"},"本頁表單僅在瀏覽器產生指令，不會將欄位送到本站伺服器，也不會自動啟用任務。請複製到你自己的 ChatGPT 對話中使用。":{"en":"This form generates a prompt locally in your browser. It does not send field values to our server or start a task automatically. Copy the prompt into your own ChatGPT conversation to use it.","ja":"このフォームはブラウザ上でプロンプトを生成します。入力内容を当サイトのサーバーに送信したり、自動でタスクを開始したりすることはありません。ご自身の ChatGPT の会話にコピーして使用してください。"},"官方說明：":{"en":"Official documentation:","ja":"公式ヘルプ："},"連結應用程式帳戶":{"en":"Connect app accounts","ja":"アプリのアカウント連携"},"排程與通知設定":{"en":"Scheduled tasks & notifications","ja":"スケジュールと通知設定"},"。功能與限制請以你的帳戶及官方最新說明為準。":{"en":". Features and limits are subject to your account and the latest official guidance.","ja":"。機能や制限は、ご利用のアカウントと公式の最新情報をご確認ください。"},"不只會用 AI，":{"en":"AI is more than something to learn.","ja":"AI を使うだけでなく、"},"更要讓 AI 為生活做點事。":{"en":"Put it to work for everyday life.","ja":"暮らしに役立てよう。"},"從真實需求出發，做出真正用得到的工具。":{"en":"Start with real needs. Build tools people can actually use.","ja":"実際のニーズから、本当に使えるツールを。"},"AI 有解是一個分享 AI 實作成果的生活工具實驗室。我們不只介紹 AI 能做什麼，更把通勤、轉乘、生活管理中的問題，變成可以親自操作的網頁工具。":{"en":"AI Solves is an everyday tools lab that shares practical AI projects. We go beyond explaining what AI can do, turning commuting, transfers and everyday management challenges into interactive web tools.","ja":"AI 有解は、AI を活用した実践成果を共有する暮らしのツール研究室です。AI にできることを紹介するだけでなく、通勤・乗り継ぎ・生活管理の課題を自分で操作できるウェブツールに変えていきます。"},"發現問題":{"en":"Find the problem","ja":"課題を見つける"},"觀察生活中反覆遇到的麻煩與需求。":{"en":"Notice recurring frustrations and needs in daily life.","ja":"日々繰り返し出会う不便やニーズを観察します。"},"利用 AI 製作":{"en":"Build with AI","ja":"AI でつくる"},"開發能查詢、比較、協助判斷的互動工具。":{"en":"Develop interactive tools for lookup, comparison and better decisions.","ja":"検索・比較・判断を助けるインタラクティブなツールを開発します。"},"分享與優化":{"en":"Share and improve","ja":"共有して改善する"},"公開可以使用的成果，持續改進操作體驗。":{"en":"Make usable results public and continuously improve the experience.","ja":"実際に使える成果を公開し、使いやすさを改善し続けます。"},"喜歡 AI 有解？歡迎按讚、提問！":{"en":"Like AI Solves? Give us a like or ask a question!","ja":"AI 有解が気に入ったら、いいね・ご質問を！"},"你的回饋，會成為下一個實用小工具的靈感。":{"en":"Your feedback can inspire our next practical tool.","ja":"皆さまの声が、次の便利なツールのヒントになります。"},"👍 支持我們　💗 喜歡這個網站":{"en":"👍 Support us　💗 Love this website","ja":"👍 応援する　💗 このサイトが好き"},"點選喜歡的表情，支持 AI 有解繼續分享免費工具。數字為所有訪客的公開累積票數。":{"en":"Choose a reaction to support our free tools. The numbers are public, cumulative votes from all visitors.","ja":"好きなリアクションで、無料ツールの開発を応援してください。数字は訪問者全体の公開累計投票数です。"},"👍 實用，按個讚":{"en":"👍 Helpful, give it a like","ja":"👍 便利！いいね"},"💗 喜歡 AI 有解":{"en":"💗 Love AI Solves","ja":"💗 AI 有解が好き"},"計數由第三方 CounterAPI 提供；如被瀏覽器隱私設定阻擋，可能暫時無法顯示。票數為社群互動參考，並非獨立人數。":{"en":"Counts are provided by third-party CounterAPI and may be unavailable when blocked by browser privacy settings. They represent interactions, not unique visitors.","ja":"カウントは外部サービス CounterAPI によるもので、ブラウザのプライバシー設定により一時的に表示されない場合があります。投票数は交流の目安で、ユニークな訪問者数ではありません。"},"💬 有問題？IG 私訊我們":{"en":"💬 Questions? DM us on Instagram","ja":"💬 ご質問は Instagram の DM へ"},"轉乘工具、YouBike 查詢有問題，或希望建議新功能？請透過 Instagram 私訊與 AI 有解交流。":{"en":"Have a question about rail transfers or YouBike, or a feature idea? Get in touch with AI Solves via Instagram direct messages.","ja":"乗り継ぎツールや YouBike の使い方、新機能のご提案など、AI 有解へ Instagram の DM でお気軽にご連絡ください。"},"📩 前往 IG 粉絲專頁私訊 ↗":{"en":"📩 Message us on Instagram ↗","ja":"📩 Instagram でメッセージ ↗"},"進入 Instagram 粉絲專頁後，點選「發送訊息」。需登入 Instagram；不再透過 GitHub 公開問題區提問。":{"en":"Open our Instagram profile and select Message. Instagram sign-in is required. We no longer use GitHub’s public issue tracker for questions.","ja":"Instagram のプロフィールを開き、「メッセージ」を選択してください。Instagram へのログインが必要です。GitHub の公開 Issue での質問受付は終了しました。"},"AI 有解 · AI Solves":{"en":"AI Solves · AI 有解","ja":"AI 有解 · AI Solves"},"讓 AI 為生活做點事 ·":{"en":"Put AI to work for everyday life ·","ja":"AI を暮らしに役立てよう ·"},"回到頂端 ↑":{"en":"Back to top ↑","ja":"ページ上部へ ↑"},"AI 有解｜生活工具實驗室。分享免費、可直接使用的 AI 生活工具，包括高鐵轉乘、雙鐵追蹤，以及租屋與重要郵件監控設定教學。":{"en":"AI Solves | Everyday Tools Lab. Free, practical AI tools for HSR connections, rail tracking, rental listings and important email monitoring setup.","ja":"AI 有解｜暮らしのツール研究室。高鉄の乗り継ぎ、鉄道追跡、賃貸物件や重要メール監視の設定ガイドなど、無料で使える AI 生活ツールを共有します。"},"不只會用 AI，更要讓 AI 為生活做點事。免費探索高鐵轉乘與生活工具。":{"en":"Put AI to work for everyday life. Explore free high-speed rail connections and everyday tools.","ja":"AI を暮らしに役立てよう。無料の高鉄乗り継ぎ・生活ツールをお試しください。"},"AI 有解首頁":{"en":"AI Solves home","ja":"AI 有解ホーム"},"開啟導覽選單":{"en":"Open navigation menu","ja":"ナビゲーションメニューを開く"},"主要導覽":{"en":"Main navigation","ja":"メインナビゲーション"},"高鐵轉乘比較示範":{"en":"High-speed rail connection comparison example","ja":"高鉄乗り継ぎの比較例"},"工具分類":{"en":"Tool categories","ja":"ツールの分類"},"開啟高鐵快轉｜台中轉乘攻略（另開新分頁）":{"en":"Open HSR Quick Transfer (new tab)","ja":"高鉄乗り継ぎ（新しいタブで開く）"},"開啟苗栗高鐵 × 竹南轉乘查詢（另開新分頁）":{"en":"Open Miaoli HSR × Zhunan transfer finder (new tab)","ja":"高鉄苗栗駅 × 竹南乗り継ぎ検索（新しいタブで開く）"},"開啟高鐵 × 國光台北轉乘器（另開新分頁）":{"en":"Open HSR × Kuo-Kuang Taipei connections (new tab)","ja":"高鉄 × 国光客運 台北乗り継ぎ（新しいタブで開く）"},"開啟雙鐵時刻與延誤追蹤（另開新分頁，需登入與存取權限）":{"en":"Open rail schedule and delay tracker (new tab; sign-in and permission required)","ja":"鉄道時刻・遅延トラッカー（新しいタブで開く、ログインとアクセス権限が必要）"},"開啟 YouBike 車況查詢（另開新分頁）":{"en":"Open YouBike availability finder (new tab)","ja":"YouBike 空き状況（新しいタブで開く）"},"租屋監控指令產生器":{"en":"Rental monitoring prompt generator","ja":"賃貸モニター設定プロンプト生成ツール"},"例如：台南市新市區、善化區":{"en":"e.g. Xinshi or Shanhua District, Tainan","ja":"例：台南市新市区・善化区"},"例如：12,000 元，含管理費":{"en":"e.g. NT$12,000 including management fees","ja":"例：12,000 台湾ドル、管理費込み"},"例如：獨立套房、電梯、汽車停車位":{"en":"e.g. studio, elevator and car parking","ja":"例：ワンルーム、エレベーター、駐車場"},"貼上租屋搜尋結果網址":{"en":"Paste a rental search results URL","ja":"賃貸物件検索結果の URL を貼り付け"},"重要郵件監控指令產生器":{"en":"Important email monitoring prompt generator","ja":"重要メールモニター設定プロンプト生成ツール"},"例如：我的 Gmail、工作信箱":{"en":"e.g. my Gmail, work email","ja":"例：個人の Gmail、仕事用メール"},"例如：工作、帳單、需回覆、緊急期限":{"en":"e.g. work, bills, replies and urgent deadlines","ja":"例：仕事、請求、要返信、緊急の期限"},"例如：一般促銷、電子報、垃圾郵件":{"en":"e.g. promotions, newsletters and junk mail","ja":"例：広告、ニュースレター、迷惑メール"},"讚":{"en":"Like","ja":"いいね"},"喜歡":{"en":"Love","ja":"好き"},"作品集":{"en":"Portfolio","ja":"作品集"},"影片作品集":{"en":"Video portfolio","ja":"映像作品集"},"把日常片段，變成值得再看的故事。":{"en":"Turn everyday moments into stories worth revisiting.","ja":"日常のひとコマを、また見たくなる物語へ。"},"以 AI 協助整理原始素材、剪輯節奏與視覺敘事；保留真實生活的記憶。":{"en":"AI-assisted editing turns original footage into visual stories, preserving the moments that matter.","ja":"AI を活用して素材の整理、編集のリズム、映像の構成をサポートし、暮らしの大切な記憶を残します。"},"盧廣仲澳門演唱會｜90 秒回顧":{"en":"Crowd Lu in Macau | 90-second concert recap","ja":"クラウド・ルー マカオ公演｜90 秒のダイジェスト"},"90 秒｜靜音公開版":{"en":"90 sec · Silent public edition","ja":"90 秒｜音声なし公開版"},"以演唱會現場片段剪輯成直式回顧，透過畫面變化保存現場氛圍。公開版僅呈現影像。":{"en":"A vertical recap assembled from concert footage, capturing the atmosphere through visual editing. This public edition contains visuals only.","ja":"コンサート会場の映像を縦型のダイジェストに編集。映像の変化で会場の雰囲気を伝えます。公開版は映像のみです。"},"父子路跑｜飛牛牧場":{"en":"A father-son run | Flying Cow Ranch","ja":"親子ランニング｜飛牛牧場"},"11 秒｜公開節錄":{"en":"11 sec · Public excerpt","ja":"11 秒｜公開抜粋"},"記錄一起完成 3 公里的早晨。從原本 3 分鐘的影片擷取片段，公開展示剪輯成果。":{"en":"A morning spent completing 3 km together. This public excerpt is selected from the original three-minute film.","ja":"親子で 3 km を走り切った朝の記録。元の 3 分間の映像から抜粋し、編集作品として公開しています。"},"播放盧廣仲澳門演唱會回顧":{"en":"Play Crowd Lu Macau concert recap","ja":"クラウド・ルー マカオ公演のダイジェストを再生"},"播放父子路跑公開節錄":{"en":"Play father-son running excerpt","ja":"親子ランニングの抜粋を再生"},"您的瀏覽器不支援影片播放。":{"en":"Your browser does not support video playback.","ja":"お使いのブラウザは動画再生に対応していません。"},"語言":{"en":"Language","ja":"言語"},"關閉導覽選單":{"en":"Close navigation menu","ja":"ナビゲーションメニューを閉じる"},"NOTE：外部工具頁面可能只有中文。":{"en":"Note: linked tools may be available in Chinese only.","ja":"注：外部リンク先のツールは中国語のみの場合があります。"}};
+ const locales=['zh-Hant','en','ja'];
+ function normalize(v){return /^ja/i.test(v||'')?'ja':/^en/i.test(v||'')?'en':/^zh/i.test(v||'')?'zh-Hant':null;}
+ let locale='zh-Hant';
+ try{const q=normalize(new URL(location.href).searchParams.get('lang'));const saved=normalize(localStorage.getItem('aisolves-language'));locale=q||saved||normalize(navigator.language)||'en';}catch{}
+ function tr(s){return locale==='zh-Hant'?s:(dictionary[s]&&dictionary[s][locale])||s;}
+ const walker=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
+ const nodes=[];let n;
+ while(n=walker.nextNode()){
+  const e=n.parentElement;if(!e||e.closest('script,style,#languageSelect'))continue;
+  const source=n.nodeValue, key=source.trim();
+  if(dictionary[key])nodes.push([n,source,key]);
+ }
+ const attrs=[];
+ document.querySelectorAll('*').forEach(el=>{
+   for(const attr of ['content','aria-label','placeholder','label','title','alt']){
+     const source=el.getAttribute(attr);
+     if(source&&dictionary[source])attrs.push([el,attr,source]);
+   }
+ });
+ const selector=document.getElementById('languageSelect');
+ const localizer={
+   get language(){return locale;}, tr,
+   count(n){return locale==='en'?('Showing '+n+' tools and projects'):locale==='ja'?('表示中：'+n+' 件のツール・プロジェクト'):`顯示 ${n} 項工具與計畫`;},
+   copyOk(){return locale==='en'?'Copied. Paste it into your own ChatGPT conversation.':locale==='ja'?'コピーしました。ご自身の ChatGPT に貼り付けてください。':'已複製，請貼到自己的 ChatGPT 對話。';},
+   copyFail(){return locale==='en'?'Text selected. Please copy manually.':locale==='ja'?'テキストを選択しました。手動でコピーしてください。':'已選取文字，請手動複製。';},
+   setLanguage(next,persist=true){
+     if(!locales.includes(next))return;
+     locale=next;
+     document.documentElement.lang=locale;
+     nodes.forEach(([node,source,key])=>{if(node.isConnected)node.nodeValue=source.replace(key,tr(key));});
+     attrs.forEach(([el,attr,source])=>el.setAttribute(attr,tr(source)));
+     if(selector)selector.value=locale;
+     const menu=document.getElementById('menuButton');
+     if(menu)menu.setAttribute('aria-label',tr(menu.getAttribute('aria-expanded')==='true'?'關閉導覽選單':'開啟導覽選單'));
+     if(persist){try{localStorage.setItem('aisolves-language',locale);const u=new URL(location.href);u.searchParams.set('lang',locale);history.replaceState(null,'',u);}catch{}}
+     document.dispatchEvent(new Event('aisolves:localechange'));
+   }
+ };
+ window.AiSolvesLocale=localizer;
+ if(selector)selector.addEventListener('change',()=>localizer.setLanguage(selector.value));
+ localizer.setLanguage(locale,false);
+})();
+</script>
+<script>
   (()=>{
+    const L=window.AiSolvesLocale;
     const menu=document.getElementById('menuButton');
     const nav=document.getElementById('navLinks');
-    menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'關閉導覽選單':'開啟導覽選單');});
-    nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','開啟導覽選單');}));
+    menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',L.tr(open?'關閉導覽選單':'開啟導覽選單'));});
+    nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label',L.tr('開啟導覽選單'));}));
     const cards=[...document.querySelectorAll('.tool[data-category]')];
     const count=document.getElementById('toolCount');
     const filters=[...document.querySelectorAll('.filter[data-filter]')];
     filters.forEach(btn=>btn.addEventListener('click',()=>{
       filters.forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
       let n=0;cards.forEach(card=>{const show=btn.dataset.filter==='all'||card.dataset.category===btn.dataset.filter;card.hidden=!show;if(show)n++});
-      count.textContent=`顯示 ${n} 項工具與計畫`;
+      count.textContent=L.count(n);
     }));
 
     function rentalPrompt(){
       const val=(id,fallback)=>document.getElementById(id).value.trim()||fallback;
+      if(L.language==='en'){
+        document.getElementById('rent-prompt').value=`Please set up monitoring for new rental listings.
+Area: ${val('rent-area','[Enter an area]')}
+Maximum rent: ${val('rent-budget','[Enter budget and whether management/parking fees are included]')}
+Property type and requirements: ${val('rent-needs','[Enter property type, move-in date and requirements]')}
+Sources: ${val('rent-source','[Enter accessible rental search URLs]')}
+Frequency: ${val('rent-frequency','Daily at 9:00 AM')}, timezone Asia/Taipei.
+Verify that the sources are accessible, run a test and create a list of previously seen listings. Clearly identify unavailable information. Schedule only after a successful test and confirmation of account support; verify that the task is enabled.
+Notify only about matching new listings or substantial updates to known listings. Deduplicate by listing ID or URL. Include rent, area, verified features, posting date and original links. Do not invent unknown details. Report failed searches rather than treating a failure as no new listings.`;return;
+      }
+      if(L.language==='ja'){
+        document.getElementById('rent-prompt').value=`賃貸の新着物件モニターを設定してください。
+地域：${val('rent-area','【地域を入力】')}
+家賃上限：${val('rent-budget','【予算と管理費・駐車料金の有無を入力】')}
+物件タイプ・必須条件：${val('rent-needs','【物件タイプ・入居時期・必須条件を入力】')}
+情報源：${val('rent-source','【検索可能な URL を入力】')}
+頻度：${val('rent-frequency','毎日午前 9 時')}、タイムゾーン Asia/Taipei。
+まず情報源を閲覧できるか確認し、一度テストして確認済み物件の一覧を作成します。取得できない情報は明記してください。テスト成功とアカウントの対応確認後にのみスケジュールを作成し、タスクが有効か確認してください。
+条件に合う新着物件、または既存物件の重要な更新があった場合のみ通知し、物件 ID または URL で重複を除外してください。家賃、地域、確認済みの条件、掲載日、元のリンクを添え、不明項目は推測しないでください。検索失敗は報告し、新着なしとは扱わないでください。`;return;
+      }
       document.getElementById('rent-prompt').value=`請幫我設定租屋新物件監控。
 地區：${val('rent-area','【填入地區】')}
 租金上限：${val('rent-budget','【填入預算及是否包含管理費、停車費】')}
@@ -169,6 +277,26 @@
     }
     function mailPrompt(){
       const val=(id,fallback)=>document.getElementById(id).value.trim()||fallback;
+      if(L.language==='en'){
+        document.getElementById('mail-prompt').value=`Please set up important email monitoring.
+Connected accounts: ${val('mail-accounts','[Enter your authorized inboxes]')}
+Priorities: ${val('mail-priority','Work/employment, bills/payments, required replies, emergencies and deadlines')}
+Exclusions: ${val('mail-exclude','General promotions, newsletters and junk mail')}
+Frequency: ${val('mail-frequency','Every hour')}, timezone Asia/Taipei.
+Verify access to the correct inboxes and test classification using the past day of email. Schedule only after a successful test and confirmation of account support, and verify that the task is enabled.
+Notify only when new important email requires my attention or action. Include the sender, subject, why it matters, next action, deadline and original link. Deduplicate by message ID. Stay quiet when there are no matching emails, and report read failures clearly.
+This task is read-only and summarizes email. Do not send, delete or change labels.`;return;
+      }
+      if(L.language==='ja'){
+        document.getElementById('mail-prompt').value=`重要メールモニターを設定してください。
+連携済みアカウント：${val('mail-accounts','【認証済みのメールボックスを入力】')}
+監視する内容：${val('mail-priority','仕事・雇用、請求・支払い、返信が必要な連絡、緊急事項や期限')}
+除外する内容：${val('mail-exclude','一般的な広告、ニュースレター、迷惑メール')}
+頻度：${val('mail-frequency','1 時間ごと')}、タイムゾーン Asia/Taipei。
+正しいアカウントを閲覧できるか確認し、直近 1 日分のメールで分類テストを行ってください。テスト成功とアカウントの対応確認後にのみスケジュールを作成し、タスクが有効か確認してください。
+新着かつ注意・対応が必要な重要メールがある場合のみ、送信者、件名、重要な理由、必要な対応、期限、元メールのリンクを通知してください。メール ID で重複を除外し、該当メールがない場合は通知せず、読み取り失敗は明確に報告してください。
+読み取りと要約のみ行い、メール送信・削除・ラベル変更は行わないでください。`;return;
+      }
       document.getElementById('mail-prompt').value=`請幫我設定重要郵件監控。
 已連結帳戶：${val('mail-accounts','【填入已授權的信箱】')}
 監控重點：${val('mail-priority','工作與聘僱、帳單與付款、需要回覆、緊急與期限')}
@@ -181,10 +309,11 @@
     ['rent-area','rent-budget','rent-needs','rent-source','rent-frequency'].forEach(id=>document.getElementById(id).addEventListener('input',rentalPrompt));
     ['mail-accounts','mail-priority','mail-exclude','mail-frequency'].forEach(id=>document.getElementById(id).addEventListener('input',mailPrompt));
     rentalPrompt();mailPrompt();
+    document.addEventListener('aisolves:localechange',()=>{count.textContent=L.count(cards.filter(x=>!x.hidden).length);rentalPrompt();mailPrompt();document.querySelectorAll('.copy-status').forEach(x=>x.textContent='');});
     document.querySelectorAll('.copy-prompt').forEach(btn=>btn.addEventListener('click',async()=>{
       const field=document.getElementById(btn.dataset.copy),status=btn.parentElement.querySelector('.copy-status');
-      try{await navigator.clipboard.writeText(field.value);status.textContent='已複製，請貼到自己的 ChatGPT 對話。';}
-      catch{field.focus();field.select();status.textContent='已選取文字，請手動複製。';}
+      try{await navigator.clipboard.writeText(field.value);status.textContent=L.copyOk();}
+      catch{field.focus();field.select();status.textContent=L.copyFail();}
     }));
     function revealGuide(){const target=document.getElementById(location.hash.slice(1));if(target&&target.matches('details.guide'))target.open=true;}
     window.addEventListener('hashchange',revealGuide);revealGuide();
@@ -195,3 +324,4 @@
 <script src="https://counterapi.com/c.js?ns=aisolves.github.io" async defer></script>
 </body>
 </html>
+
